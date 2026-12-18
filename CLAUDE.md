@@ -62,9 +62,9 @@ dotnet build src/TestBarcode.sln
 dotnet test src/TestBarcode.sln
 ```
 
-- Single target framework `net10.0-windows` in both projects, no multi-targeting.
+- Single target framework `net11.0-windows` in both projects, no multi-targeting.
   `RuntimeIdentifiers` is `win-x64` in the application. The test project needs the `-windows` suffix
-  as well, a plain `net10.0` project cannot reference the application.
+  as well, a plain `net11.0` project cannot reference the application.
 - All build properties live directly in the two `.csproj` files and are duplicated there. There is
   **no** `Directory.Build.props` in this repository.
 - `TreatWarningsAsErrors` is enabled, so every warning breaks the build, NuGet warnings (`NU****`)
@@ -181,7 +181,7 @@ Do not silently "clean up" these, they are existing behaviour:
 The state before 2026-08-11 is worth knowing, because most of it is invisible in a diff:
 
 - **The repository did not compile.** Four errors in `Main.cs`. Commit `b4e77ab` (version 1.0.4.0)
-  bumped Emgu.CV from 4.8.1.5350 to 4.9.0.5494, moved to `net9.0-windows`, edited `Main.cs` and
+  bumped Emgu.CV from 4.8.1.5350 to 4.9.0.5494, moved to `net11.0-windows`, edited `Main.cs` and
   never compiled the result. ZXing.Net has no `System.Drawing` based `BarcodeReader` for .NET Core,
   the non-generic type only exists in the `net45` to `net48` assets, so `BarcodeReader` resolved to
   `BarcodeReader<T>` and `Decode(Bitmap)` was gone. `Image<Gray, byte>.ToBitmap()` had moved into
